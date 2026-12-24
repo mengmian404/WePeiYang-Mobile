@@ -2,11 +2,11 @@
 
 这是一款基于 [微北洋电脑版](https://github.com/mengmian404/WePeiYang-Desktop) 开发的非官方客户端。论坛、搜索库和教务同步都在手机上运行，无需启动电脑。包名为 io.github.mengmian404.weipeiyang，只装这一个 APK 就能使用，也可与学校官方版共存。
 
-**[下载 Android v1.4.0 · ARM64 APK](https://github.com/mengmian404/WePeiYang-Mobile/releases/download/v1.4.0/WePeiYang-Mobile-1.4.0-arm64.apk)**　[最新正式版和校验文件](https://github.com/mengmian404/WePeiYang-Mobile/releases/latest)　[Windows 版](https://github.com/mengmian404/WePeiYang-Desktop/releases/latest)
+**[下载最新版 Android · ARM64 APK](https://github.com/mengmian404/WePeiYang-Mobile/releases/latest)**　[Windows 版](https://github.com/mengmian404/WePeiYang-Desktop/releases/latest)
 
 ## 安装和使用
 
-1. 将 WePeiYang-Mobile-1.4.0-arm64.apk 下载到 Android 9 或更高版本的 ARM64 手机，使用系统文件管理器点开安装。若系统要求，可只为该文件管理器临时允许安装，完成后再关闭。请使用近期版本的系统 WebView。
+1. 在发布页的 Assets 中选择以 `-arm64.apk` 结尾的文件，下载到 Android 9 或更高版本的 ARM64 手机，使用系统文件管理器点开安装。若系统要求，可只为该文件管理器临时允许安装，完成后再关闭。请使用近期版本的系统 WebView。
 2. 先点「体验离线示例」可试用论坛和搜索。示例数据均为虚构。正式登录使用天外天账号，首次加载公开客户端配置需要访问 GitHub，配置按固定摘要校验。应用不会从电脑版搬运登录信息。
 3. 点头像查看作者主页。搜索框输入 @完整昵称 可按发言人查找，再切换帖子、评论、楼中楼。主页和昵称匹配基于当前账号可见内容，无法认定同名、改名前或匿名发言的身份。
 4. 登录后点论坛右上角「••• → 本地搜索库 → 开启自动收录」。首次建库需要时间、流量和存储，建议使用 Wi-Fi。切到后台暂停主动收录，回到前台继续。手机和电脑索引各自独立。可在该菜单暂停、清空或者清除联网搜索进度。
@@ -60,9 +60,15 @@ Windows 安装 .NET 10 SDK、Android 工作负载、JDK 17、Android SDK 36 和 
 
 Tests/Smoke.csproj 是 Windows 离线测试宿主。可执行 dotnet build Tests 后使用 Node.js、playwright-core 和 Edge 运行 node Tests/ui.cjs，截图保存在 .tools 目录。仅测试虚构数据，不验证学校登录和正式发布。手机运行的是打入 APK 的本地界面，不提供公网网页服务。
 
-## 维护者发布
+## 维护者一键发布
 
-在 Phone/WePeiYang.csproj 同时递增 ApplicationDisplayVersion（如 1.4.1）和整数 ApplicationVersion。用原签名运行 package.ps1，推送源码并以 v1.4.1 这样的标签创建 GitHub Release 草稿。上传 dist 下的 WePeiYang-Mobile-1.4.1-arm64.apk 和对应的 .apk.sha256 文件，确认 GitHub 给出的 SHA-256 与本地一致后发布为最新正式版。应用只接受与标签相符的 APK 文件名和正式版，不使用预发布渠道。
+在已经配置开发环境和原签名的 Windows 电脑上，保存修改后双击仓库根目录的 **publish.cmd**。它会在本仓库的 main 分支提交发布内容、推送源码，并把签名 APK 和校验文件发布为 GitHub 最新正式版。已安装 v1.4.0 及以上的用户可以在应用内更新。
+
+- 需要 PowerShell 7.2+、Git、Git Credential Manager 中的仓库所有者登录、上面的构建工具、原 Windows 用户的签名文件。发布流程不会创建新密钥。请勿把登录凭据或签名文件放进仓库。
+- 默认末位加一，安卓内部版本号同时加一。无需手动编辑 Phone/WePeiYang.csproj。脚本会自动提交常用的已跟踪客户端源码及资源改动，并推送本机 main 分支上尚未推送的提交。遇到新文件、暂存内容、删除或脚本改动，请先审核并提交准备公开的内容。客户端未变化时跳过发版。
+- 在临时目录测试、编译和签名。检查包名、架构、版本和签名，上传到草稿并核对摘要，最后公开。发布后通过安卓客户端的更新代码匿名下载复验。
+- 上传中断请保留 `dist/publish/v版本号` 下的文件，先不要继续改代码，再次双击可接着上传。已发布但公开下载验证中断时，再次运行会补做验证。
+- 在仓库根目录执行 `./publish.ps1 -Preview` 可演练构建和签名，不改版本文件、不提交、不上传。正式发布次版本或主版本分别用 `./publish.ps1 -Bump minor`、`./publish.ps1 -Bump major`。
 
 ## 来源和许可
 

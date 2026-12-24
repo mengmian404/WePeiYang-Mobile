@@ -9,6 +9,14 @@ using Map=System.Collections.Generic.Dictionary<string,object>;
 Console.InputEncoding=Console.OutputEncoding=new UTF8Encoding(false);
 var dir=Directory.CreateTempSubdirectory();
 try{
+    if(args.Length==3 && args[0]=="--verify-live"){
+        using var client=MobileRelease.Client();
+        var release=await MobileRelease.Latest(client,"0.0.0",default);
+        if(release==null||release.VersionName!=args[1])throw new InvalidDataException("Unexpected GitHub version");
+        await release.Download(client,Path.Combine(args[2],release.FileName),_=>{},default);
+        Console.WriteLine("PASS public Android updater and GitHub SHA-256");
+        return;
+    }
     DownloadShelf.root=Path.Combine(dir.FullName,"downloads");
     await ReleaseChecks.Run(dir.FullName);
     await DownloadChecks.Run();
@@ -43,6 +51,7 @@ try{
     await r.Handle(Json.Write(new{op="logout"}));
     if(Json.Read<Map>(await r.ReadLocal(new[]{"post","8001"})).S("ok")!="False")throw new Exception("logout");
     Console.Error.WriteLine("PASS offline index reopen, nickname / comment / reply, assistant grant, demo send, replay, logout");
+    if(args.Length==1 && args[0]=="--once"){r.Dispose();return;}
     while(Console.ReadLine() is string line){
         var request=Json.Read<Map>(line);
         if(request.S("op")=="restore"){Console.WriteLine(Json.Write(new{seq=request.N("seq"),data=new{signedIn=false}}));continue;}
