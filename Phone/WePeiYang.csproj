@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-android36.0</TargetFramework>
+    <SupportedOSPlatformVersion>28</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>LakePhone</RootNamespace>
+    <ApplicationId>io.github.mengmian404.weipeiyang</ApplicationId>
+    <ApplicationTitle>微北洋·独立版</ApplicationTitle>
+    <ApplicationVersion>6</ApplicationVersion>
+    <ApplicationDisplayVersion>1.4.0</ApplicationDisplayVersion>
+    <RuntimeIdentifier>android-arm64</RuntimeIdentifier>
+    <AndroidPackageFormats>apk</AndroidPackageFormats>
+    <RunAOTCompilation>false</RunAOTCompilation>
+    <PublishTrimmed>false</PublishTrimmed>
+    <AndroidEnableMarshalMethods>false</AndroidEnableMarshalMethods>
+    <AndroidUseAssemblyStore>true</AndroidUseAssemblyStore>
+    <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
+    <Nullable>disable</Nullable>
+    <NoWarn>$(NoWarn);CS0618;CA1422</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3.android" Version="2.1.14" />
+    <AndroidAsset Include="../Web/**/*" Link="web/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="../Core/*.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(DeviceSmoke)'=='true'">
+    <Compile Include="../Tests/DeviceSmoke.cs.android" Link="DeviceSmoke.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Xamarin.AndroidX.Fragment" Version="1.8.9.3" />
+    <PackageReference Include="Xamarin.AndroidX.Lifecycle.Process" Version="2.11.0.1" />
+    <PackageReference Include="Xamarin.AndroidX.Lifecycle.Common.Java8" Version="2.11.0.1" />
+    <PackageReference Include="Xamarin.AndroidX.Window.WindowJava" Version="1.5.1.3" />
+    <PackageReference Include="Xamarin.AndroidX.ExifInterface" Version="1.4.2.3" />
+    <AndroidLibrary Include="../Academics/build/bridge/*.jar" Bind="false" />
+    <AndroidAsset Include="../Academics/build/flutter_assets/**/*" Link="flutter_assets/%(RecursiveDir)%(Filename)%(Extension)" />
+    <AndroidNativeLibrary Include="../Academics/build/native/arm64-v8a/*.so" Abi="arm64-v8a" Condition="'$(RuntimeIdentifier)'=='android-arm64'" />
+    <AndroidNativeLibrary Include="../Academics/build/native/x86_64/*.so" Abi="x86_64" Condition="'$(RuntimeIdentifier)'=='android-x64'" />
+  </ItemGroup>
+</Project>
+
+
+
+
+
+
+

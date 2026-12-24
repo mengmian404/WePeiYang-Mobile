@@ -1,0 +1,49 @@
+// Build with -p:DeviceSmoke=true on an isolated emulator only.
+using System;
+using System.IO;
+using System.Threading.Tasks;
+using Android.Util;
+
+public sealed partial class MainActivity {
+    partial void CheckStorage(){
+        TestUpgrade();
+        Task.Run(()=>{
+            try{
+                string path=Path.Combine(CacheDir.AbsolutePath,"test-lake.sqlite");
+                bool again=File.Exists(path);
+                if(!again)using(var db=new Forum.Archive(path)){
+                    db.Control("resume");
+                    foreach(var q in new[]{"posts?type=0&content=&page=1","floors?post_id=8001&page=1","floor/replys?floor_id=31&page=0"})
+                        db.Observe(q,Examples.Response(q));
+                }
+                using(var db=new Forum.Archive(path)){
+                    foreach(var (q,s,t) in new[]{("@湖边散步","posts","窗"),("东侧","comments","长桌"),("@一只白鹭","replies","充电线")}){
+                        string text=System.Text.RegularExpressions.Regex.Unescape(Json.Write(db.Search(q,s,0,0,true)));
+                        if(!text.Contains(t))throw new Exception("missing "+s);
+                    }
+                }
+                Log.Info("LakeSmoke","PASS: Android vault + SQLite FTS + nickname/replies. Reopened after restart: "+again);
+            }catch(Exception ex){Log.Error("LakeSmoke",ex.ToString());}
+        });
+    }
+    // Optional emulator fixture. Only linked into DeviceSmoke test builds.
+    async void TestUpgrade(){
+        try{
+            string src=Path.Combine(GetExternalFilesDir(null).AbsolutePath,"upgrade-fixture.apk");
+            if(!File.Exists(src)||Installed!="1.3.1")return;
+            started=true;
+            Directory.CreateDirectory(UpdateFolder);
+            var next=await Task.Run(()=>{
+                File.Copy(src,UpdateApk,true);
+                using var file=File.OpenRead(UpdateApk);
+                var item=new MobileRelease("1.4.0",file.Length,Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(file)));
+                if(!ValidApk(UpdateApk,item)||ValidApk(UpdateApk,item with {VersionName="1.4.1"})||
+                   ValidApk(UpdateApk,item with {Digest=new string('a',64)}))throw new InvalidDataException("Signature or metadata checks failed");
+                return item;
+            });
+            available=next;verified=offer=true;
+            Log.Info("LakeSmoke","PASS: APK package, version, signer, SHA256 checks");
+            ShowOffer();
+        }catch(Exception ex){Log.Error("LakeSmoke",ex.ToString());}
+    }
+}

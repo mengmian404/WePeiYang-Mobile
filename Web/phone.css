@@ -1,0 +1,66 @@
+html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
+body{font-family:"Noto SC",sans-serif;--pad:clamp(12px,3.45vw,22px)}
+button,nav,.avatar{touch-action:manipulation;-webkit-tap-highlight-color:#357fd51a;user-select:none}
+button:active{opacity:.72}
+body main,#welcome{height:100vh;height:100dvh}
+#signin{padding:24px 24px 18px;width:min(92%,416px);margin-block:auto}
+#signin input[type=checkbox]{height:18px;width:18px;accent-color:var(--blue)}
+#signin label{min-height:30px;margin:12px 0 0}
+#signin footer{margin-top:4px}
+#signin #sample{min-height:40px}
+#signin small{line-height:1.6}
+#keyword{font-size:15px}
+#tabs {gap:clamp(18px,6.4vw,30px)}
+#fab{height:56px;width:56px;bottom:89px;right:22px}
+#detailbar{gap:8px;padding-inline:10px}
+#detailbar .jump{min-width:0;overflow:hidden;white-space:nowrap}
+#dock button,#dock{height:62px;min-height:62px}
+@media(max-width:410px){
+ #detailbar .reactions{gap:2px}#detailbar .jump{font-size:12px;padding-inline:9px}
+ #detailbar img{height:20px;width:20px}
+ .byline{gap:9px}.name{font-size:16px}.ref{font-size:12px}
+ #signin #logo{width:60px;height:60px;border-radius:15px}
+ .comment{gap:8px}.replies{padding-inline:8px}
+}
+@media(max-width:360px){#keyword{font-size:13px}.jump{font-size:12px}#signin{padding-inline:18px}}
+@media(max-height:600px){#signin #logo,#signin p{display:none}#signin{padding-block:12px}#signin h1{font-size:21px}}
+nav::-webkit-scrollbar,#feed::-webkit-scrollbar,#other::-webkit-scrollbar,#detail::-webkit-scrollbar{display:none}
+
+/* Saved posts are intentionally read-only, outside live thread navigation. */
+.story .meta{gap:8px;flex-wrap:wrap}
+.downloadPost,#actions .confirmSave{font-weight:600;color:var(--blue);background:#eef6ff}
+.downloadPost{flex:none;border-radius:20px;height:32px;padding:0 10px;font-size:13px}
+.downloadPost svg{width:16px;height:16px}
+.downloadPost.stored{color:#24825f;background:#e9f8f3}
+.shortcuts .savedShortcut svg{width:26px;height:26px;padding:4px;background:linear-gradient(130deg,#81e8c3,#1db699);color:white;border-radius:9px;stroke-width:2.5}
+#profile .shortcuts{gap:8px}
+#profile .shortcuts button{font-size:clamp(12px,3.45vw,14px);min-width:0}
+#downloads{width:min(100%,650px);max-width:100%;height:100%;max-height:100%;border-radius:0;background:white}
+#downloads[open]{display:flex;flex-direction:column}
+#downloads header{border-bottom:1px solid #edf0f5}
+#shelfRemove,#removeCheck .danger{font-size:14px;letter-spacing:0;color:#d34139;font-weight:500}
+#shelfContent{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;padding-bottom:24px;container-type:inline-size}
+.savedControls{background:white;position:sticky;top:0;z-index:1;padding:12px var(--pad) 9px}
+.savedControls input{width:100%;padding:10px 14px;background:#f5f7fa;border-radius:12px;font-size:15px}
+.savedStats,.savedDetails,.savedWho{font-size:13px;color:#657486}
+.savedStats{padding:10px 2px 0}
+.savedRow{display:flex;align-items:start;flex-direction:column;width:100%;padding:16px var(--pad);gap:6px;border-bottom:1px solid #eff1f5;text-align:left}
+.savedRow strong{font-size:18px;line-height:1.42;max-width:100%;overflow-wrap:anywhere}
+.savedWho{display:flex;width:100%;justify-content:space-between;gap:10px}
+.savedWho span:first-child{color:var(--blue);font-weight:600}
+.savedWho span:last-child{flex:none}
+.savedStamp{display:flex;gap:12px;align-items:center;margin:12px var(--pad) 0;background:#eff6ff;border-radius:13px;padding:12px 14px;font-size:13px;color:#316aa9;white-space:pre-line}
+.savedStamp span{flex:1}
+.savedStamp button{min-height:40px}
+#removeCheck{background:#fff4ef;color:#943e37}
+.savedSection{padding:16px var(--pad) 8px;border-top:1px solid #eef0f3;font-size:16px}
+#downloads .words .name{flex-wrap:wrap}
+#downloads .words time{font-size:11px;font-weight:400}
+#downloads .story .person{display:grid}
+#recovery{flex-wrap:wrap}
+@media(min-width:660px){#downloads{height:94%;border-radius:22px}}
+#downloadRun{position:fixed;z-index:7;bottom:82px;left:50%;transform:translateX(-50%);width:min(94%,490px);display:flex;gap:8px;align-items:center;border-radius:15px;background:#193d6a;color:white;padding:8px 10px 8px 15px;box-shadow:0 4px 20px #18457832;font-size:13px;line-height:1.55}
+#downloadRun span{flex:1}
+#downloadRun button{color:white;background:#ffffff22;border-radius:12px;padding:8px 13px}
+.savedHint{margin:10px var(--pad);padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.75;background:#fff7e7;color:#815123}
+.savedHint button{display:block;margin-top:6px}
